@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071326">
+
+<title>A Little Christmas Magic</title>
+
+<style>
+:root {
+  --gold: #f6d995;
+  --cream: #fff8e9;
+  --muted: #c8d3e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #071326;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+
+  background:
+    radial-gradient(ellipse at 50% 110%, #254568, transparent 48%),
+    radial-gradient(ellipse at 15% 20%, #244a6b55, transparent 38%),
+    linear-gradient(160deg, #071326, #102440 54%, #071326);
+}
+
+/* Background stars */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  background-image: radial-gradient(#fff 1px, transparent 1.5px);
+  background-size: 87px 87px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .12; }
+  to   { opacity: .38; }
+}
+
+/* Snow canvas */
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Main content */
+
+.wrap {
+  width: min(760px, 100%);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.eyebrow {
+  font: 11px system-ui, sans-serif;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1 {
+  font-weight: 400;
+  font-size: clamp(44px, 8vw, 78px);
+  line-height: 1.02;
+  margin: 18px 0 12px;
+  text-shadow: 0 0 35px #f6d99533;
+}
+
+.subtitle {
+  font: 14px/1.8 system-ui, sans-serif;
+  color: var(--muted);
+  max-width: 470px;
+  margin: 0 auto 30px;
+}
+
+/* Christmas scene */
+
+.scene {
+  position: relative;
+  min-height: 290px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+}
+
+.moon {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 38% 35%,
+      #fff9df,
+      #f4dca7 42%,
+      transparent 72%);
+
+  opacity: .17;
+  box-shadow: 0 0 90px #f6d99533;
+  animation: moon-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes moon-glow {
+  from { transform: scale(.96); opacity: .13; }
+  to   { transform: scale(1.05); opacity: .25; }
+}
+
+/* Christmas tree */
+
+.tree {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: 235px;
+  filter: drop-shadow(0 15px 20px #0005);
+}
+
+.tree::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1e654e, #0c352f 70%);
+
+  clip-path: polygon(
+    50% 0, 68% 31%, 60% 31%,
+    82% 56%, 70% 56%, 100% 83%,
+    62% 83%, 62% 100%, 38% 100%,
+    38% 83%, 0 83%, 30% 56%,
+    18% 56%, 40% 31%, 32% 31%
+  );
+}
+
+.tree::after {
+  content: "✦";
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 12px);
+  font-size: 27px;
+  color: var(--gold);
+  text-shadow: 0 0 18px #ffe7a9;
+  animation: star-glow 2s infinite alternate;
+}
+
+@keyframes star-glow {
+  from { opacity: .6; transform: scale(.9); }
+  to   { opacity: 1; transform: scale(1.2); }
+}
+
+.orb {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px 3px #f6d99580;
+  animation: ornament 2s ease-in-out infinite alternate;
+}
+
+.orb:nth-child(1) { top: 68px; left: 77px; }
+.orb:nth-child(2) { top: 110px; right: 73px; background: #d98c78; animation-delay: .5s; }
+.orb:nth-child(3) { top: 150px; left: 58px; background: #e7edf4; animation-delay: .8s; }
+.orb:nth-child(4) { top: 183px; right: 55px; animation-delay: .3s; }
+.orb:nth-child(5) { top: 125px; left: 103px; background: #d98c78; animation-delay: 1s; }
+
+@keyframes ornament {
+  from { opacity: .55; }
+  to   { opacity: 1; box-shadow: 0 0 18px 6px #f6d99588; }
+}
+
+/* =====================================
+   SANTA CLAUS FLYING ACROSS THE SKY
+   ===================================== */
+
+.santa-flight {
+  position: fixed;
+ /* top: clamp(15px, 7vh, 70px);*/
+  top: clamp(60px, 28vh, 280px);
+ 
+  left: 0;
+  width: min(330px, 76vw);
+  z-index: 3;
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translateX(-120%);
+
+  filter: drop-shadow(0 8px 12px #0007);
+
+  animation: santa-flyby 24s linear 2s infinite;
+}
+
+.santa-flight svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Santa's waving arm */
+
+.santa-wave {
+  transform-origin: 119px 62px;
+  transform: rotate(-72deg);
+  animation: santa-arm-routine 24s linear 2s infinite;
+}
+
+@keyframes santa-arm-routine {
+  /* Braccio abbassato durante l'arrivo veloce */
+  0%, 13.5% {
+    transform: rotate(-72deg);
+  }
+
+  /* Alza il braccio e saluta morbidamente al centro */
+  16.5% {
+    transform: rotate(-12deg);
+  }
+  21.5% {
+    transform: rotate(14deg);
+  }
+  26.5% {
+    transform: rotate(-14deg);
+  }
+  31.5% {
+    transform: rotate(14deg);
+  }
+  36.5% {
+    transform: rotate(-14deg);
+  }
+  41.5% {
+    transform: rotate(14deg);
+  }
+  45.5% {
+    transform: rotate(-10deg);
+  }
+
+  /* Riabbassa il braccio prima di ripartire */
+  49.5%, 100% {
+    transform: rotate(-72deg);
+  }
+}
+
+/* Sleigh flight */
+
+@keyframes santa-flyby {
+  /* Partenza fuori schermo a sinistra */
+  0% {
+    transform: translate(-120%, 0) rotate(-3deg) scaleX(-1);
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 1;
+  }
+
+  /* Arrivo rapido al centro */
+  14% {
+    transform: translate(calc(50vw - 50%), 0px) rotate(0deg) scaleX(-1);
+    opacity: 1;
+  }
+
+  /* Sosta al centro per salutare */
+  25% {
+    transform: translate(calc(50vw - 50%), -6px) rotate(-1deg) scaleX(-1);
+  }
+
+  38% {
+    transform: translate(calc(50vw - 50%), 4px) rotate(1deg) scaleX(-1);
+  }
+
+  50% {
+    transform: translate(calc(50vw - 50%), -3px) rotate(0deg) scaleX(-1);
+    opacity: 1;
+  }
+
+  /* Uscita rapida verso destra */
+  64% {
+    transform: translate(115vw, -12px) rotate(-4deg) scaleX(-1);
+    opacity: 1;
+  }
+
+  /* Pausa fuori schermo prima di ricominciare il ciclo */
+  68%, 100% {
+    transform: translate(120vw, -12px) rotate(-4deg) scaleX(-1);
+    opacity: 0;
+  }
+}
+
+/* Message card */
+
+.message-card {
+  position: relative;
+  width: min(570px, 100%);
+  margin: auto;
+  padding: 30px 28px 26px;
+  border: 1px solid #f6d99555;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    #132844d1,
+    #071325d1
+  );
+
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 25px 80px #0004,
+    inset 0 1px #ffffff10;
+}
+
+.message-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #f6d99522;
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.message {
+  font-size: clamp(21px, 4vw, 29px);
+  line-height: 1.5;
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+  transition: opacity .4s, transform .4s;
+}
+
+.message.fade {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.signature {
+  font: 11px system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 15px;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 23px 0 12px;
+}
+
+/* Keep the wish and its actions hidden until the gift is opened. */
+
+.message-card,
+.actions {
+  display: none;
+}
+
+body.wish-revealed .message-card {
+  display: block;
+}
+
+body.wish-revealed .actions {
+  display: flex;
+}
+
+button {
+  border: 1px solid #f6d99577;
+  border-radius: 999px;
+  padding: 13px 21px;
+  color: var(--cream);
+  background: #f6d9951a;
+  font: 12px system-ui, sans-serif;
+  letter-spacing: .07em;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  background: #f6d99533;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #0004;
+}
+
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+/* Christmas gift */
+
+.gift {
+  margin: 12px auto 0;
+  width: 82px;
+  height: 78px;
+  position: relative;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 15px #0005);
+  transition: transform .3s;
+  animation: gift-float 3s ease-in-out infinite;
+}
+
+.gift:hover {
+  transform: translateY(-7px) rotate(-5deg);
+}
+
+@keyframes gift-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+.gift-box {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 52px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #9e3441, #c34d55);
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  left: 29px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: #f4d995;
+}
+
+.gift-lid {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 18px;
+  height: 13px;
+  border-radius: 3px;
+  background: #d15c61;
+}
+
+.gift-lid::before,
+.gift-lid::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 17px;
+  border: 5px solid #f4d995;
+}
+
+.gift-lid::before {
+  border-radius: 50% 50% 0 50%;
+  left: 19px;
+  top: -17px;
+  transform: rotate(15deg);
+}
+
+.gift-lid::after {
+  border-radius: 50% 50% 50% 0;
+  left: 39px;
+  top: -17px;
+  transform: rotate(-15deg);
+}
+
+.gift-label {
+  font: 10px system-ui, sans-serif;
+  color: var(--muted);
+  margin-top: 9px;
+  letter-spacing: .08em;
+}
+
+.toast {
+  min-height: 20px;
+  font: 12px system-ui, sans-serif;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+footer {
+  font: 11px/1.6 system-ui, sans-serif;
+  color: #91a5bd;
+  margin-top: 25px;
+}
+
+/* Responsive layout */
+
+@media(max-width:520px) {
+  .scene {
+    min-height: 250px;
+  }
+
+  .tree {
+    transform: translateX(-50%) scale(.84);
+    transform-origin: bottom center;
+  }
+
+  .message-card {
+    padding: 24px 18px;
+  }
+
+  .message {
+    min-height: 145px;
+  }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .santa-flight {
+    opacity: 1;
+    transform: translate(4vw, 0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- =====================================
+     SANTA CLAUS AND HIS FLYING SLEIGH
+     ===================================== -->
+
+<div class="santa-flight" aria-hidden="true">
+
+  <svg viewBox="0 0 360 150">
+
+    <!-- Reindeer -->
+
+    <g transform="translate(10 8)">
+
+      <path d="M58 73 Q43 56 35 65 Q28 75 40 82 L66 84"
+            fill="#a86a43"
+            stroke="#75452f"
+            stroke-width="3"/>
+
+      <!-- Antlers -->
+
+      <path d="M36 66 Q25 55 29 43
+               M29 51 Q17 44 18 34
+               M29 51 Q40 43 39 33"
+            fill="none"
+            stroke="#a86a43"
+            stroke-width="5"
+            stroke-linecap="round"/>
+
+      <path d="M31 44 L23 31 M37 39 L43 27"
+            fill="none"
+            stroke="#d5a16f"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+      <!-- Nose and eye -->
+
+      <circle cx="26" cy="70" r="4" fill="#e85b55"/>
+      <circle cx="43" cy="68" r="2.5" fill="#fff"/>
+
+      <!-- Legs -->
+
+      <path d="M47 82 L43 96 M60 83 L57 97"
+            stroke="#75452f"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+    </g>
+
+    <!-- Sleigh runners -->
+
+    <path d="M65 103 Q95 124 151 115 Q181 111 195 96"
+          fill="none"
+          stroke="#f6d995"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+    <!-- Sleigh -->
+
+    <path d="M78 82 Q119 72 168 83 L184 101
+             Q137 113 91 99 Z"
+          fill="#b83243"
+          stroke="#f6d995"
+          stroke-width="3"/>
+
+    <path d="M91 99 Q132 108 181 99"
+          fill="none"
+          stroke="#f6d995"
+          stroke-width="3"/>
+
+    <path d="M78 82 L69 73"
+          stroke="#f6d995"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+    <!-- Santa Claus body -->
+
+    <path d="M112 79 Q109 57 130 51
+             Q153 48 164 70 L157 89 L119 89 Z"
+          fill="#c93645"
+          stroke="#8f2535"
+          stroke-width="2"/>
+
+    <!-- Santa face -->
+
+    <circle cx="139" cy="43" r="18" fill="#f1c49c"/>
+
+    <!-- Santa hat -->
+
+    <path d="M122 42 Q121 18 144 19
+             Q160 20 158 40 Q146 31 122 42Z"
+          fill="#c93645"/>
+
+    <path d="M121 39 Q140 32 158 39"
+          fill="none"
+          stroke="#fff4e8"
+          stroke-width="7"
+          stroke-linecap="round"/>
+
+    <circle cx="145" cy="17" r="5" fill="#fff4e8"/>
+
+    <!-- Beard -->
+
+    <path d="M127 49 Q139 61 153 49
+             Q153 72 138 72 Q123 67 127 49Z"
+          fill="#fff4e8"/>
+
+    <!-- Eyes -->
+
+    <circle cx="133" cy="43" r="2" fill="#49352f"/>
+    <circle cx="146" cy="43" r="2" fill="#49352f"/>
+
+    <!-- Smile -->
+
+    <path d="M136 50 Q141 54 146 50"
+          fill="none"
+          stroke="#9b5145"
+          stroke-width="2"
+          stroke-linecap="round"/>
+
+    <!-- Waving arm + hand grouped together -->
+
+    <g class="santa-wave">
+
+      <path d="M119 62 Q101 51 101 35"
+            fill="none"
+            stroke="#c93645"
+            stroke-width="11"
+            stroke-linecap="round"/>
+
+      <path d="M101 38 Q92 25 99 15"
+            fill="none"
+            stroke="#f1c49c"
+            stroke-width="10"
+            stroke-linecap="round"/>
+
+      <path d="M93 18 Q100 10 107 16"
+            fill="none"
+            stroke="#fff4e8"
+            stroke-width="8"
+            stroke-linecap="round"/>
+
+    </g>
+
+    <!-- Christmas gift sack -->
+
+    <path d="M162 65 Q178 55 190 68
+             L184 91 Q166 95 157 82Z"
+          fill="#28745c"
+          stroke="#d6b36d"
+          stroke-width="2"/>
+
+    <path d="M164 66 Q174 73 187 67"
+          fill="none"
+          stroke="#d6b36d"
+          stroke-width="3"/>
+
+    <!-- Magical sparkles -->
+
+    <g fill="#f6d995">
+
+      <path d="M211 35 l4 10 10 4 -10 4
+               -4 10 -4 -10 -10 -4 10 -4Z"/>
+
+      <path d="M242 82 l3 7 7 3 -7 3
+               -3 7 -3 -7 -7 -3 7 -3Z"
+            opacity=".8"/>
+
+    </g>
+
+  </svg>
+
+</div>
+
+
+<!-- =====================================
+     MAIN CHRISTMAS PAGE
+     ===================================== -->
+
+<main class="wrap">
+
+  <div class="eyebrow">
+    A little winter surprise
+  </div>
+
+  <h1>Merry Christmas.</h1>
+
+  <p class="subtitle">
+    Take a moment. Leave the rush behind,
+    enjoy the magic of the season and receive
+    a little Christmas wish just for you.
+  </p>
+
+  <!-- Christmas tree scene -->
+
+  <div class="scene" aria-hidden="true">
+
+    <div class="moon"></div>
+
+    <div class="tree">
+      <i class="orb"></i>
+      <i class="orb"></i>
+      <i class="orb"></i>
+      <i class="orb"></i>
+      <i class="orb"></i>
+    </div>
+
+  </div>
+
+  <!-- Christmas message -->
+
+  <section class="message-card" aria-live="polite">
+
+    <div class="message" id="message"></div>
+
+  </section>
+
+  <!-- Actions -->
+
+  <div class="actions">
+
+    <button id="share">
+      Share the Magic
+    </button>
+
+  </div>
+
+  <!-- Interactive gift -->
+
+  <button class="gift"
+          id="gift"
+          aria-label="Open your Christmas surprise"
+          title="Open your surprise">
+
+    <span class="gift-box"></span>
+    <span class="gift-lid"></span>
+
+  </button>
+
+  <div class="gift-label" id="gift-label">
+    <h2>Click the gift to reveal your Christmas wish</h2>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+</main>
+
+
+<!-- =====================================
+     JAVASCRIPT
+     ===================================== -->
+
+<script>
+(() => {
+
+  const STORAGE_KEY = "christmas_wishes_cache_v1";
+
+  // Fallback messages if the JSON archive is unavailable.
+
+  const fallbackMessages = [
+    "May your Christmas be filled with love, laughter and beautiful memories.",
+    "Wishing you peace, happiness and a little magic in every day.",
+    "May the warmth of Christmas stay with you throughout the coming year.",
+    "May the simplest moments become your most precious memories.",
+    "Wishing you a season full of kindness, wonder and new beginnings."
+  ];
+
+  let messages = fallbackMessages;
+  let lastMessage = -1;
+  let ready = false;
+
+  const msg = document.getElementById("message");
+  const toast = document.getElementById("toast");
+
+
+  // =====================================
+  // LOAD STATIC JSON ARCHIVE
+  // =====================================
+
+  async function loadMessages() {
+
+    try {
+
+      const response = await fetch("./messages.json");
+
+      if (!response.ok) {
+        throw new Error("Unable to load message archive");
+      }
+
+      const data = await response.json();
+
+      // Accept either an array or { "messages": [...] }.
+
+      const archive = Array.isArray(data)
+        ? data
+        : data.messages;
+
+      if (!Array.isArray(archive) || archive.length === 0) {
+        throw new Error("Invalid message archive");
+      }
+
+      messages = archive.filter(
+        item => typeof item === "string" && item.trim().length > 0
+      );
+
+      if (messages.length === 0) {
+        throw new Error("Empty message archive");
+      }
+
+      // Save a local copy for future offline use.
+
+      try {
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(messages)
+        );
+
+      } catch (e) {
+
+        console.warn("Local cache unavailable", e);
+
+      }
+
+      ready = true;
+
+    } catch (error) {
+
+      console.warn("Using local message cache:", error);
+
+      // Try the browser's previously saved archive.
+
+      try {
+
+        const cached = localStorage.getItem(STORAGE_KEY);
+
+        if (cached) {
+
+          const archive = JSON.parse(cached);
+
+          if (Array.isArray(archive) && archive.length > 0) {
+            messages = archive;
+          }
+
+        }
+
+      } catch (e) {
+
+        console.warn("Local cache could not be read", e);
+
+      }
+
+      ready = true;
+
+    }
+
+  }
+
+
+  // =====================================
+  // RANDOM MESSAGE SELECTION
+  // =====================================
+
+  function randomIndex(previous) {
+
+    if (messages.length < 2) return 0;
+
+    let index;
+
+    do {
+
+      index = Math.floor(Math.random() * messages.length);
+
+    } while (index === previous);
+
+    return index;
+
+  }
+
+
+  // =====================================
+  // MESSAGE TRANSITION
+  // =====================================
+
+  function animateMessage(callback) {
+
+    msg.classList.add("fade");
+
+    setTimeout(() => {
+
+      callback();
+      msg.classList.remove("fade");
+
+    }, 300);
+
+  }
+
+
+  function showMessage(index) {
+
+    lastMessage = index;
+
+    animateMessage(() => {
+
+      msg.textContent = messages[index];
+
+    });
+
+  }
+
+
+  // =====================================
+  // CHRISTMAS GIFT
+  // =====================================
+
+  function openGift() {
+
+    if (!ready) {
+      toast.textContent = "Please wait a moment while the wishes load...";
+      return;
+    }
+
+    const index = randomIndex(lastMessage);
+
+    showMessage(index);
+
+    // Reveal the wish card and the action buttons.
+
+    document.body.classList.add("wish-revealed");
+
+    // Update the instruction below the gift.
+
+    document.getElementById("gift-label").textContent =
+      "Click again for another Christmas wish ✨";
+
+    document.getElementById("gift").animate(
+      [
+        { transform: "scale(1)" },
+        { transform: "scale(1.2) rotate(-8deg)" },
+        { transform: "scale(1)" }
+      ],
+      {
+        duration: 450,
+        easing: "ease-out"
+      }
+    );
+
+  }
+
+
+  // =====================================
+  // EVENT LISTENERS
+  // =====================================
+
+  document
+    .getElementById("gift")
+    .addEventListener("click", openGift);
+
+
+  // =====================================
+  // SHARE CHRISTMAS PAGE
+  // =====================================
+
+  document
+    .getElementById("share")
+    .addEventListener("click", async () => {
+
+      const data = {
+        title: "A Little Christmas Magic",
+        text: "Here's a little Christmas wish for you ✨",
+        url: location.href
+      };
+
+      try {
+
+        if (navigator.share) {
+
+          await navigator.share(data);
+
+          toast.textContent = "The magic has been shared!";
+
+        } else if (navigator.clipboard) {
+
+          await navigator.clipboard.writeText(location.href);
+
+          toast.textContent =
+            "Link copied! Share it with someone special.";
+
+        } else {
+
+          toast.textContent =
+            "Copy the page address to share the magic.";
+
+        }
+
+      } catch (error) {
+
+        if (error.name !== "AbortError") {
+
+          toast.textContent =
+            "You can copy the page address to share the magic.";
+
+        }
+
+      }
+
+    });
+
+
+  // =====================================
+  // ANIMATED SNOWFALL
+  // =====================================
+
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+
+  let width, height, flakes = [];
+  let animationId;
+
+  const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  function resize() {
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = canvas.width = innerWidth * ratio;
+    height = canvas.height = innerHeight * ratio;
+
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+
+    flakes = Array.from(
+      {
+        length: Math.min(110, Math.floor(innerWidth / 8))
+      },
+      () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: (1 + Math.random() * 2) * ratio,
+        v: (.35 + Math.random() * .8) * ratio,
+        d: (Math.random() - .5) * .35 * ratio
+      })
+    );
+
+  }
+
+
+  function snow() {
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (const f of flakes) {
+
+      ctx.beginPath();
+
+      ctx.fillStyle = "rgba(255,250,235,.72)";
+
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+      ctx.fill();
+
+      f.y += f.v;
+      f.x += f.d;
+
+      if (f.y > height + 5) {
+
+        f.y = -5;
+        f.x = Math.random() * width;
+
+      }
+
+      if (f.x < 0) f.x = width;
+      if (f.x > width) f.x = 0;
+
+    }
+
+    animationId = requestAnimationFrame(snow);
+
+  }
+
+
+  window.addEventListener("resize", resize);
+
+  resize();
+
+  if (!reducedMotion) {
+    snow();
+  }
+
+
+  // =====================================
+  // START APPLICATION
+  // =====================================
+
+  loadMessages();
+
+})();
+</script>
+
+</body>
+</html>
