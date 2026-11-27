@@ -766,16 +766,8 @@ footer {
     <div class="message" id="message"></div>
 
   </section>
+ 
 
-  <!-- Actions -->
-
-  <div class="actions">
-
-    <button id="share">
-      Share the Magic
-    </button>
-
-  </div>
 
   <!-- Interactive gift -->
 
@@ -1009,54 +1001,7 @@ footer {
     .addEventListener("click", openGift);
 
 
-  // =====================================
-  // SHARE CHRISTMAS PAGE
-  // =====================================
 
-  document
-    .getElementById("share")
-    .addEventListener("click", async () => {
-
-      const data = {
-        title: "A Little Christmas Magic",
-        text: "Here's a little Christmas wish for you ✨",
-        url: location.href
-      };
-
-      try {
-
-        if (navigator.share) {
-
-          await navigator.share(data);
-
-          toast.textContent = "The magic has been shared!";
-
-        } else if (navigator.clipboard) {
-
-          await navigator.clipboard.writeText(location.href);
-
-          toast.textContent =
-            "Link copied! Share it with someone special.";
-
-        } else {
-
-          toast.textContent =
-            "Copy the page address to share the magic.";
-
-        }
-
-      } catch (error) {
-
-        if (error.name !== "AbortError") {
-
-          toast.textContent =
-            "You can copy the page address to share the magic.";
-
-        }
-
-      }
-
-    });
 
 
   // =====================================
