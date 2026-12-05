@@ -29,7 +29,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 28px 16px 80px;
+  padding: 28px 16px 110px;
   display: grid;
   place-items: center;
   overflow-x: hidden;
@@ -82,15 +82,15 @@ body::after {
   to   { opacity: 0.85; }
 }
 
-/* Distant snowy hills & Nativity scene at the bottom */
+/* Distant snowy hills & Nativity cave at the bottom */
 .hills {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 175px;
+  height: 210px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
 }
 
@@ -101,11 +101,11 @@ body::after {
 }
 
 .nativity-glow {
-  animation: manger-pulse 4s ease-in-out infinite alternate;
+  animation: manger-pulse 3.6s ease-in-out infinite alternate;
 }
 
 @keyframes manger-pulse {
-  from { opacity: 0.65; }
+  from { opacity: 0.72; }
   to   { opacity: 1; }
 }
 
@@ -123,7 +123,7 @@ body::after {
 .wrap {
   width: min(760px, 100%);
   position: relative;
-  z-index: 2;
+  z-index: 3;
   text-align: center;
 }
 
@@ -154,32 +154,15 @@ h1 {
 }
 
 /* =====================================
-   CHRISTMAS SCENE (COMET + LAYERED TREE)
+   CHRISTMAS SCENE (LAYERED TREE)
    ===================================== */
 
 .scene {
   position: relative;
-  height: 315px;
+  height: 295px;
   display: grid;
   place-items: center;
   margin-bottom: 16px;
-}
-
-/* Star of Bethlehem / Comet */
-.bethlehem-star {
-  position: absolute;
-  top: -8px;
-  right: clamp(12%, 22%, 26%);
-  width: 150px;
-  height: 85px;
-  pointer-events: none;
-  z-index: 1;
-  animation: comet-shimmer 3.8s ease-in-out infinite alternate;
-}
-
-@keyframes comet-shimmer {
-  from { opacity: 0.72; transform: scale(0.97); }
-  to   { opacity: 1; transform: scale(1.03); }
 }
 
 .tree-svg {
@@ -187,7 +170,6 @@ h1 {
   z-index: 2;
   width: 240px;
   height: 280px;
-  margin-top: 24px;
   filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.55));
 }
 
@@ -218,7 +200,7 @@ h1 {
 
 .santa-flight {
   position: fixed;
-  top: clamp(55px, 22vh, 210px);
+  top: clamp(55px, 20vh, 195px);
   left: 0;
   width: min(440px, 88vw);
   z-index: 3;
@@ -516,19 +498,18 @@ button:focus-visible {
 
 /* Responsive */
 @media (max-width: 520px) {
+  body {
+    padding-bottom: 130px;
+  }
   .scene {
-    height: 265px;
+    height: 250px;
   }
   .tree-svg {
     width: 200px;
     height: 240px;
   }
-  .bethlehem-star {
-    right: 4%;
-    width: 115px;
-  }
   .hills {
-    height: 145px;
+    height: 170px;
   }
   .message-card {
     padding: 26px 20px;
@@ -558,51 +539,62 @@ button:focus-visible {
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <!-- =====================================
-     SNOWY HILLS & NATIVITY SILHOUETTE
+     SNOWY HILLS & NATIVITY CAVE
      ===================================== -->
 <div class="hills" aria-hidden="true">
-  <svg viewBox="0 0 1440 175" preserveAspectRatio="xMidYMax slice">
+  <svg viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice">
     <defs>
-      <radialGradient id="mangerLight" cx="50%" cy="65%" r="50%">
-        <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.75"/>
-        <stop offset="45%" stop-color="#f6d995" stop-opacity="0.28"/>
+      <radialGradient id="caveWarmth" cx="50%" cy="65%" r="55%">
+        <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.9"/>
+        <stop offset="45%" stop-color="#f6d995" stop-opacity="0.38"/>
         <stop offset="100%" stop-color="#f6d995" stop-opacity="0"/>
       </radialGradient>
     </defs>
 
     <!-- Back distant snow hill -->
-    <path d="M0,115 Q360,55 720,110 T1440,95 L1440,175 L0,175 Z" fill="rgba(216, 232, 248, 0.08)"/>
-
-    <!-- Nativity Stable & Holy Family on the right hill -->
-    <g transform="translate(1065, 36)">
-      <!-- Warm golden light radiating from the manger -->
-      <circle class="nativity-glow" cx="62" cy="54" r="46" fill="url(#mangerLight)"/>
-
-      <!-- Wooden stable roof & posts -->
-      <path d="M12,42 L62,12 L112,42" fill="none" stroke="#f6d995" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-      <path d="M24,35 L24,68 M100,35 L100,68" stroke="#f6d995" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-
-      <!-- Small star directly above the stable -->
-      <path d="M62,0 L63.6,4.5 L68,6 L63.6,7.5 L62,12 L60.4,7.5 L56,6 L60.4,4.5 Z" fill="#fff0c2"/>
-
-      <!-- Joseph (standing left, leaning slightly inward) -->
-      <circle cx="43" cy="40" r="3.6" fill="#09162b"/>
-      <path d="M37,68 L39,46 Q43,44 47,46 L49,68 Z" fill="#09162b"/>
-      <!-- Shepherd staff -->
-      <path d="M34,37 L34,68" stroke="#09162b" stroke-width="1.6" stroke-linecap="round"/>
-
-      <!-- Mary (kneeling right, bowed toward the manger) -->
-      <circle cx="79" cy="46" r="3.4" fill="#09162b"/>
-      <path d="M72,68 Q73,52 79,51 Q85,52 87,68 Z" fill="#09162b"/>
-
-      <!-- Manger & Baby Jesus at center -->
-      <path d="M55,61 L69,61 L66,68 L58,68 Z" fill="#09162b"/>
-      <circle cx="62" cy="59.5" r="2.2" fill="#fff6cf"/>
-    </g>
+    <path d="M0,145 Q360,85 720,140 T1440,125 L1440,210 L0,210 Z" fill="rgba(216, 232, 248, 0.08)"/>
 
     <!-- Foreground snow hill -->
-    <path d="M0,135 Q420,85 880,122 T1440,102 L1440,175 L0,175 Z" fill="#0a1930"/>
-    <path d="M0,135 Q420,85 880,122 T1440,102" fill="none" stroke="rgba(246, 217, 149, 0.2)" stroke-width="1.5"/>
+    <path d="M0,165 Q420,120 880,152 T1440,132 L1440,210 L0,210 Z" fill="#081529"/>
+    <path d="M0,165 Q420,120 880,152 T1440,132" fill="none" stroke="rgba(246, 217, 149, 0.25)" stroke-width="1.5"/>
+
+    <!-- Nativity Cave on the right side of the hill -->
+    <g transform="translate(1035, 36)">
+      <!-- Warm golden glow inside the cave -->
+      <ellipse class="nativity-glow" cx="84" cy="96" rx="66" ry="38" fill="url(#caveWarmth)"/>
+
+      <!-- Rocky / Cave arch silhouette -->
+      <path d="M12,118
+               Q10,72 42,46
+               Q66,26 88,28
+               Q118,30 140,56
+               Q160,80 156,118 Z"
+            fill="#061020" stroke="#f6d995" stroke-width="2.2" opacity="0.95"/>
+
+      <!-- Snow cap along the cave arch -->
+      <path d="M16,86 Q34,50 66,34 Q90,24 114,38 Q138,52 152,86"
+            fill="none" stroke="#fff8e9" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- Star above the cave -->
+      <path d="M84,2 L86.5,9.5 L94,12 L86.5,14.5 L84,22 L81.5,14.5 L74,12 L81.5,9.5 Z"
+            fill="#fff0c2"/>
+
+      <!-- Inner lit chamber -->
+      <path d="M36,116 Q38,80 84,78 Q130,80 132,116 Z" fill="#1c2c47" opacity="0.85"/>
+
+      <!-- Joseph (standing left) -->
+      <circle cx="62" cy="88" r="4.5" fill="#fff8e9" opacity="0.9"/>
+      <path d="M55,116 L57,94 Q62,92 67,94 L69,116 Z" fill="#fff8e9" opacity="0.85"/>
+      <line x1="51" y1="84" x2="51" y2="116" stroke="#f6d995" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Mary (kneeling right) -->
+      <circle cx="104" cy="94" r="4.2" fill="#fff8e9" opacity="0.9"/>
+      <path d="M95,116 Q97,99 104,98 Q111,99 113,116 Z" fill="#fff8e9" opacity="0.85"/>
+
+      <!-- Manger & Baby Jesus at center -->
+      <path d="M75,107 L93,107 L89,116 L79,116 Z" fill="#d4a359"/>
+      <circle cx="84" cy="104.5" r="3.2" fill="#fff3c4"/>
+    </g>
   </svg>
 </div>
 
@@ -806,33 +798,8 @@ button:focus-visible {
     a little Christmas wish just for you.
   </p>
 
-  <!-- Star of Bethlehem & Layered Christmas Tree -->
+  <!-- Layered Christmas Tree -->
   <div class="scene" aria-hidden="true">
-
-    <!-- Star of Bethlehem (Comet) -->
-    <svg class="bethlehem-star" viewBox="0 0 160 90">
-      <defs>
-        <linearGradient id="cometTail" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.85"/>
-          <stop offset="55%" stop-color="#f6d995" stop-opacity="0.25"/>
-          <stop offset="100%" stop-color="#f6d995" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="bethlehemGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-          <stop offset="40%" stop-color="#f6d995" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#f6d995" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <!-- Sweeping luminous tail -->
-      <path d="M126,22 Q72,38 14,76 Q66,48 128,28 Z" fill="url(#cometTail)"/>
-      <path d="M124,25 Q80,45 34,82" fill="none" stroke="#f6d995" stroke-width="0.9" opacity="0.45"/>
-      <!-- Radiant 8-point Star -->
-      <circle cx="128" cy="24" r="18" fill="url(#bethlehemGlow)"/>
-      <path d="M128,6 L131,20 L145,24 L131,28 L128,44 L125,28 L111,24 L125,20 Z" fill="#fff9e2"/>
-      <path d="M120,16 L128,24 L136,16 M120,32 L128,24 L136,32" stroke="#fff9e2" stroke-width="1.3" stroke-linecap="round"/>
-    </svg>
-
-    <!-- Layered Christmas Tree -->
     <svg class="tree-svg" viewBox="0 0 240 280">
       <defs>
         <linearGradient id="pineDark" x1="0" y1="0" x2="1" y2="1">
