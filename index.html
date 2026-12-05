@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071326">
+<meta name="theme-color" content="#050e1d">
 
 <title>A Little Christmas Magic</title>
 
 <style>
 :root {
   --gold: #f6d995;
+  --gold-bright: #fff0c2;
   --cream: #fff8e9;
   --muted: #c8d3e4;
+  --crimson: #b82937;
+  --crimson-dark: #7a1622;
 }
 
 * {
@@ -20,56 +23,94 @@
 
 html {
   min-height: 100%;
-  background: #071326;
+  background: #050e1d;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 28px 16px;
+  padding: 28px 16px 60px;
   display: grid;
   place-items: center;
   overflow-x: hidden;
   color: var(--cream);
   font-family: Georgia, "Times New Roman", serif;
+  position: relative;
 
   background:
-    radial-gradient(ellipse at 50% 110%, #254568, transparent 48%),
-    radial-gradient(ellipse at 15% 20%, #244a6b55, transparent 38%),
-    linear-gradient(160deg, #071326, #102440 54%, #071326);
+    radial-gradient(ellipse at 50% 35%, rgba(36, 74, 115, 0.45), transparent 55%),
+    radial-gradient(ellipse at 80% 15%, rgba(246, 217, 149, 0.08), transparent 40%),
+    linear-gradient(180deg, #040b18 0%, #0b1c36 52%, #132c4e 88%, #1b3b63 100%);
 }
 
-/* Background stars */
-
-body::before {
+/* Multi-layered twinkling stars */
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .25;
-  background-image: radial-gradient(#fff 1px, transparent 1.5px);
-  background-size: 87px 87px;
-  animation: twinkle 5s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 42%, #f6d995, transparent),
+    radial-gradient(2px 2px at 45% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 67% 28%, #fff8e9, transparent),
+    radial-gradient(1px 1px at 84% 16%, #f6d995, transparent),
+    radial-gradient(1.5px 1.5px at 91% 48%, #fff, transparent),
+    radial-gradient(1px 1px at 19% 68%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 74% 62%, #f6d995, transparent);
+  background-size: 320px 260px;
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(1px 1px at 8% 35%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 54% 24%, #f6d995, transparent),
+    radial-gradient(1px 1px at 79% 38%, #fff, transparent),
+    radial-gradient(2px 2px at 36% 55%, #fff8e9, transparent);
+  background-size: 410px 340px;
+  animation: twinkle 6s ease-in-out 2s infinite alternate-reverse;
 }
 
 @keyframes twinkle {
-  from { opacity: .12; }
-  to   { opacity: .38; }
+  from { opacity: 0.25; }
+  to   { opacity: 0.85; }
+}
+
+/* Distant snowy hills at the bottom */
+.hills {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 130px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hills svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Snow canvas */
-
 #snow {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 4;
 }
 
 /* Main content */
-
 .wrap {
   width: min(760px, 100%);
   position: relative;
@@ -78,121 +119,70 @@ body::before {
 }
 
 .eyebrow {
-  font: 11px system-ui, sans-serif;
-  letter-spacing: .34em;
+  font: 600 11px system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--gold);
+  text-shadow: 0 2px 12px rgba(246, 217, 149, 0.3);
 }
 
 h1 {
   font-weight: 400;
-  font-size: clamp(44px, 8vw, 78px);
-  line-height: 1.02;
-  margin: 18px 0 12px;
-  text-shadow: 0 0 35px #f6d99533;
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: 1.04;
+  margin: 14px 0 12px;
+  background: linear-gradient(180deg, #ffffff 15%, #f6d995 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(246, 217, 149, 0.22));
 }
 
 .subtitle {
-  font: 14px/1.8 system-ui, sans-serif;
+  font: 14.5px/1.75 system-ui, -apple-system, sans-serif;
   color: var(--muted);
   max-width: 470px;
-  margin: 0 auto 30px;
+  margin: 0 auto 24px;
 }
 
-/* Christmas scene */
+/* =====================================
+   CHRISTMAS SCENE (LAYERED TREE)
+   ===================================== */
 
 .scene {
   position: relative;
-  min-height: 290px;
+  height: 295px;
   display: grid;
   place-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
-.moon {
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-
-  background:
-    radial-gradient(circle at 38% 35%,
-      #fff9df,
-      #f4dca7 42%,
-      transparent 72%);
-
-  opacity: .17;
-  box-shadow: 0 0 90px #f6d99533;
-  animation: moon-glow 5s ease-in-out infinite alternate;
+.tree-svg {
+  position: relative;
+  z-index: 2;
+  width: 240px;
+  height: 280px;
+  filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.55));
 }
 
-@keyframes moon-glow {
-  from { transform: scale(.96); opacity: .13; }
-  to   { transform: scale(1.05); opacity: .25; }
+.star-top {
+  transform-origin: 120px 24px;
+  animation: star-pulse 2.4s ease-in-out infinite alternate;
 }
 
-/* Christmas tree */
-
-.tree {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 210px;
-  height: 235px;
-  filter: drop-shadow(0 15px 20px #0005);
+@keyframes star-pulse {
+  from { transform: scale(0.92); opacity: 0.82; }
+  to   { transform: scale(1.12); opacity: 1; }
 }
 
-.tree::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #1e654e, #0c352f 70%);
-
-  clip-path: polygon(
-    50% 0, 68% 31%, 60% 31%,
-    82% 56%, 70% 56%, 100% 83%,
-    62% 83%, 62% 100%, 38% 100%,
-    38% 83%, 0 83%, 30% 56%,
-    18% 56%, 40% 31%, 32% 31%
-  );
+.bauble {
+  animation: bauble-shine 2.2s ease-in-out infinite alternate;
 }
+.bauble:nth-child(odd) { animation-delay: 0.6s; }
+.bauble:nth-child(3n)  { animation-delay: 1.2s; }
 
-.tree::after {
-  content: "✦";
-  position: absolute;
-  top: -16px;
-  left: calc(50% - 12px);
-  font-size: 27px;
-  color: var(--gold);
-  text-shadow: 0 0 18px #ffe7a9;
-  animation: star-glow 2s infinite alternate;
-}
-
-@keyframes star-glow {
-  from { opacity: .6; transform: scale(.9); }
-  to   { opacity: 1; transform: scale(1.2); }
-}
-
-.orb {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 12px 3px #f6d99580;
-  animation: ornament 2s ease-in-out infinite alternate;
-}
-
-.orb:nth-child(1) { top: 68px; left: 77px; }
-.orb:nth-child(2) { top: 110px; right: 73px; background: #d98c78; animation-delay: .5s; }
-.orb:nth-child(3) { top: 150px; left: 58px; background: #e7edf4; animation-delay: .8s; }
-.orb:nth-child(4) { top: 183px; right: 55px; animation-delay: .3s; }
-.orb:nth-child(5) { top: 125px; left: 103px; background: #d98c78; animation-delay: 1s; }
-
-@keyframes ornament {
-  from { opacity: .55; }
-  to   { opacity: 1; box-shadow: 0 0 18px 6px #f6d99588; }
+@keyframes bauble-shine {
+  from { opacity: 0.72; }
+  to   { opacity: 1; }
 }
 
 /* =====================================
@@ -201,20 +191,15 @@ h1 {
 
 .santa-flight {
   position: fixed;
- /* top: clamp(15px, 7vh, 70px);*/
-  top: clamp(60px, 28vh, 280px);
- 
+  top: clamp(55px, 22vh, 210px);
   left: 0;
-  width: min(330px, 76vw);
+  width: min(440px, 88vw);
   z-index: 3;
   pointer-events: none;
-
   opacity: 0;
   transform: translateX(-120%);
-
-  filter: drop-shadow(0 8px 12px #0007);
-
-  animation: santa-flyby 24s linear 2s infinite;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+  animation: santa-flyby 24s linear 1.5s infinite;
 }
 
 .santa-flight svg {
@@ -224,276 +209,301 @@ h1 {
   overflow: visible;
 }
 
-/* Santa's waving arm */
+/* Galloping reindeer subtle motion */
+.reindeer-group {
+  transform-origin: 130px 95px;
+  animation: reindeer-gallop 0.75s ease-in-out infinite alternate;
+}
 
+@keyframes reindeer-gallop {
+  from { transform: translateY(-2px) rotate(-1.5deg); }
+  to   { transform: translateY(3px) rotate(1.5deg); }
+}
+
+/* Rudolph glowing nose */
+.rudolph-nose {
+  animation: nose-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes nose-glow {
+  from { opacity: 0.75; }
+  to   { opacity: 1; }
+}
+
+/* Santa's waving arm (pivot at shoulder x=275, y=82) */
 .santa-wave {
-  transform-origin: 119px 62px;
-  transform: rotate(-72deg);
-  animation: santa-arm-routine 24s linear 2s infinite;
+  transform-origin: 275px 82px;
+  transform: rotate(68deg);
+  animation: santa-arm-routine 24s linear 1.5s infinite;
 }
 
 @keyframes santa-arm-routine {
-  /* Braccio abbassato durante l'arrivo veloce */
   0%, 13.5% {
-    transform: rotate(-72deg);
+    transform: rotate(68deg);
   }
-
-  /* Alza il braccio e saluta morbidamente al centro */
   16.5% {
-    transform: rotate(-12deg);
+    transform: rotate(8deg);
   }
   21.5% {
-    transform: rotate(14deg);
+    transform: rotate(-16deg);
   }
   26.5% {
-    transform: rotate(-14deg);
+    transform: rotate(12deg);
   }
   31.5% {
-    transform: rotate(14deg);
+    transform: rotate(-16deg);
   }
   36.5% {
-    transform: rotate(-14deg);
+    transform: rotate(12deg);
   }
   41.5% {
-    transform: rotate(14deg);
+    transform: rotate(-16deg);
   }
   45.5% {
-    transform: rotate(-10deg);
+    transform: rotate(8deg);
   }
-
-  /* Riabbassa il braccio prima di ripartire */
   49.5%, 100% {
-    transform: rotate(-72deg);
+    transform: rotate(68deg);
   }
 }
 
-/* Sleigh flight */
+/* Magic trail sparkles */
+.magic-sparkle {
+  animation: sparkle-fade 1.6s ease-in-out infinite alternate;
+}
+.magic-sparkle:nth-child(2) { animation-delay: 0.4s; }
+.magic-sparkle:nth-child(3) { animation-delay: 0.8s; }
+.magic-sparkle:nth-child(4) { animation-delay: 1.2s; }
 
+@keyframes sparkle-fade {
+  from { opacity: 0.25; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1.15); }
+}
+
+/* Sleigh flight path (facing right naturally) */
 @keyframes santa-flyby {
-  /* Partenza fuori schermo a sinistra */
   0% {
-    transform: translate(-120%, 0) rotate(-3deg) scaleX(-1);
+    transform: translate(-115%, 10px) rotate(-4deg);
     opacity: 0;
   }
-
   3% {
     opacity: 1;
   }
-
-  /* Arrivo rapido al centro */
   14% {
-    transform: translate(calc(50vw - 50%), 0px) rotate(0deg) scaleX(-1);
+    transform: translate(calc(50vw - 50%), 0px) rotate(0deg);
     opacity: 1;
   }
-
-  /* Sosta al centro per salutare */
   25% {
-    transform: translate(calc(50vw - 50%), -6px) rotate(-1deg) scaleX(-1);
+    transform: translate(calc(50vw - 50%), -7px) rotate(-1deg);
   }
-
   38% {
-    transform: translate(calc(50vw - 50%), 4px) rotate(1deg) scaleX(-1);
+    transform: translate(calc(50vw - 50%), 5px) rotate(1deg);
   }
-
   50% {
-    transform: translate(calc(50vw - 50%), -3px) rotate(0deg) scaleX(-1);
+    transform: translate(calc(50vw - 50%), -3px) rotate(0deg);
     opacity: 1;
   }
-
-  /* Uscita rapida verso destra */
-  64% {
-    transform: translate(115vw, -12px) rotate(-4deg) scaleX(-1);
+  65% {
+    transform: translate(115vw, -18px) rotate(-5deg);
     opacity: 1;
   }
-
-  /* Pausa fuori schermo prima di ricominciare il ciclo */
-  68%, 100% {
-    transform: translate(120vw, -12px) rotate(-4deg) scaleX(-1);
+  69%, 100% {
+    transform: translate(120vw, -18px) rotate(-5deg);
     opacity: 0;
   }
 }
 
-/* Message card */
+/* =====================================
+   MESSAGE CARD
+   ===================================== */
 
 .message-card {
   position: relative;
-  width: min(570px, 100%);
-  margin: auto;
-  padding: 30px 28px 26px;
-  border: 1px solid #f6d99555;
-  border-radius: 22px;
-
+  width: min(580px, 100%);
+  margin: 0 auto 22px;
+  padding: 34px 32px 30px;
+  border: 1px solid rgba(246, 217, 149, 0.45);
+  border-radius: 24px;
   background: linear-gradient(
-    145deg,
-    #132844d1,
-    #071325d1
+    155deg,
+    rgba(19, 42, 74, 0.82),
+    rgba(7, 18, 36, 0.88)
   );
-
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 25px 80px #0004,
-    inset 0 1px #ffffff10;
-}
-
-.message-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid #f6d99522;
-  border-radius: 16px;
-  pointer-events: none;
-}
-
-.message {
-  font-size: clamp(21px, 4vw, 29px);
-  line-height: 1.5;
-  min-height: 125px;
-  display: grid;
-  place-items: center;
-  transition: opacity .4s, transform .4s;
-}
-
-.message.fade {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-.signature {
-  font: 11px system-ui, sans-serif;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-top: 15px;
-}
-
-/* Buttons */
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 23px 0 12px;
-}
-
-/* Keep the wish and its actions hidden until the gift is opened. */
-
-.message-card,
-.actions {
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(246, 217, 149, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   display: none;
+  animation: card-appear 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes card-appear {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 body.wish-revealed .message-card {
   display: block;
 }
 
-body.wish-revealed .actions {
-  display: flex;
+.message-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(246, 217, 149, 0.2);
+  border-radius: 17px;
+  pointer-events: none;
 }
+
+.message-card::after {
+  content: "❄";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d203b;
+  padding: 0 12px;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.message {
+  font-size: clamp(20px, 3.8vw, 27px);
+  line-height: 1.55;
+  color: var(--cream);
+  min-height: 115px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.message.fade {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* =====================================
+   INTERACTIVE GIFT BOX
+   ===================================== */
 
 button {
-  border: 1px solid #f6d99577;
-  border-radius: 999px;
-  padding: 13px 21px;
-  color: var(--cream);
-  background: #f6d9951a;
-  font: 12px system-ui, sans-serif;
-  letter-spacing: .07em;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
-  transition: .25s;
-}
-
-button:hover {
-  background: #f6d99533;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px #0004;
 }
 
 button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 4px;
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 6px;
+  border-radius: 12px;
 }
 
-/* Christmas gift */
-
 .gift {
-  margin: 12px auto 0;
-  width: 82px;
-  height: 78px;
+  margin: 8px auto 0;
+  width: 92px;
+  height: 88px;
   position: relative;
-  cursor: pointer;
-  filter: drop-shadow(0 8px 15px #0005);
-  transition: transform .3s;
-  animation: gift-float 3s ease-in-out infinite;
+  display: block;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s;
+  animation: gift-float 3.2s ease-in-out infinite;
 }
 
 .gift:hover {
-  transform: translateY(-7px) rotate(-5deg);
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 16px 26px rgba(246, 217, 149, 0.28));
 }
 
 @keyframes gift-float {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -7px; }
+  50%      { translate: 0 -7px; }
 }
 
 .gift-box {
   position: absolute;
-  left: 8px;
-  right: 8px;
+  left: 10px;
+  right: 10px;
   bottom: 0;
-  height: 52px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #9e3441, #c34d55);
+  height: 56px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #c93848 0%, #8e1e2b 100%);
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 
+/* Vertical gold ribbon */
 .gift-box::before {
   content: "";
   position: absolute;
-  left: 29px;
+  left: 50%;
+  transform: translateX(-50%);
   top: 0;
   bottom: 0;
-  width: 10px;
-  background: #f4d995;
+  width: 12px;
+  background: linear-gradient(90deg, #e2be73, #fff0c2, #d4ab59);
+}
+
+/* Horizontal gold ribbon */
+.gift-box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(180deg, #e2be73, #fff0c2, #d4ab59);
+  opacity: 0.9;
 }
 
 .gift-lid {
   position: absolute;
-  left: 3px;
-  right: 3px;
-  top: 18px;
-  height: 13px;
-  border-radius: 3px;
-  background: #d15c61;
+  left: 5px;
+  right: 5px;
+  top: 20px;
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #df4c5b 0%, #b32b39 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 
+/* Bow loops */
 .gift-lid::before,
 .gift-lid::after {
   content: "";
   position: absolute;
-  width: 24px;
-  height: 17px;
-  border: 5px solid #f4d995;
+  width: 26px;
+  height: 18px;
+  border: 5px solid #f6d995;
+  top: -18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .gift-lid::before {
   border-radius: 50% 50% 0 50%;
-  left: 19px;
-  top: -17px;
-  transform: rotate(15deg);
+  left: 16px;
+  transform: rotate(14deg);
 }
 
 .gift-lid::after {
   border-radius: 50% 50% 50% 0;
-  left: 39px;
-  top: -17px;
-  transform: rotate(-15deg);
+  right: 16px;
+  transform: rotate(-14deg);
 }
 
 .gift-label {
-  font: 10px system-ui, sans-serif;
-  color: var(--muted);
-  margin-top: 9px;
-  letter-spacing: .08em;
+  font: 12.5px system-ui, -apple-system, sans-serif;
+  color: var(--gold);
+  margin-top: 14px;
+  letter-spacing: 0.06em;
+}
+
+.gift-label h2 {
+  font: inherit;
+  margin: 0;
 }
 
 .toast {
@@ -503,48 +513,35 @@ button:focus-visible {
   margin-top: 8px;
 }
 
-footer {
-  font: 11px/1.6 system-ui, sans-serif;
-  color: #91a5bd;
-  margin-top: 25px;
-}
-
-/* Responsive layout */
-
-@media(max-width:520px) {
+/* Responsive */
+@media (max-width: 520px) {
   .scene {
-    min-height: 250px;
+    height: 250px;
   }
-
-  .tree {
-    transform: translateX(-50%) scale(.84);
-    transform-origin: bottom center;
+  .tree-svg {
+    width: 200px;
+    height: 240px;
   }
-
   .message-card {
-    padding: 24px 18px;
+    padding: 26px 20px;
   }
-
   .message {
-    min-height: 145px;
+    min-height: 135px;
   }
 }
 
 /* Accessibility */
-
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
     scroll-behavior: auto !important;
     transition: none !important;
   }
-
   .santa-flight {
     opacity: 1;
-    transform: translate(4vw, 0);
+    transform: translate(6vw, 0);
   }
 }
-
 </style>
 </head>
 
@@ -552,188 +549,206 @@ footer {
 
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<!-- =====================================
-     SANTA CLAUS AND HIS FLYING SLEIGH
-     ===================================== -->
-
-<div class="santa-flight" aria-hidden="true">
-
-  <svg viewBox="0 0 360 150">
-
-    <!-- Reindeer -->
-
-    <g transform="translate(10 8)">
-
-      <path d="M58 73 Q43 56 35 65 Q28 75 40 82 L66 84"
-            fill="#a86a43"
-            stroke="#75452f"
-            stroke-width="3"/>
-
-      <!-- Antlers -->
-
-      <path d="M36 66 Q25 55 29 43
-               M29 51 Q17 44 18 34
-               M29 51 Q40 43 39 33"
-            fill="none"
-            stroke="#a86a43"
-            stroke-width="5"
-            stroke-linecap="round"/>
-
-      <path d="M31 44 L23 31 M37 39 L43 27"
-            fill="none"
-            stroke="#d5a16f"
-            stroke-width="3"
-            stroke-linecap="round"/>
-
-      <!-- Nose and eye -->
-
-      <circle cx="26" cy="70" r="4" fill="#e85b55"/>
-      <circle cx="43" cy="68" r="2.5" fill="#fff"/>
-
-      <!-- Legs -->
-
-      <path d="M47 82 L43 96 M60 83 L57 97"
-            stroke="#75452f"
-            stroke-width="4"
-            stroke-linecap="round"/>
-
-    </g>
-
-    <!-- Sleigh runners -->
-
-    <path d="M65 103 Q95 124 151 115 Q181 111 195 96"
-          fill="none"
-          stroke="#f6d995"
-          stroke-width="5"
-          stroke-linecap="round"/>
-
-    <!-- Sleigh -->
-
-    <path d="M78 82 Q119 72 168 83 L184 101
-             Q137 113 91 99 Z"
-          fill="#b83243"
-          stroke="#f6d995"
-          stroke-width="3"/>
-
-    <path d="M91 99 Q132 108 181 99"
-          fill="none"
-          stroke="#f6d995"
-          stroke-width="3"/>
-
-    <path d="M78 82 L69 73"
-          stroke="#f6d995"
-          stroke-width="4"
-          stroke-linecap="round"/>
-
-    <!-- Santa Claus body -->
-
-    <path d="M112 79 Q109 57 130 51
-             Q153 48 164 70 L157 89 L119 89 Z"
-          fill="#c93645"
-          stroke="#8f2535"
-          stroke-width="2"/>
-
-    <!-- Santa face -->
-
-    <circle cx="139" cy="43" r="18" fill="#f1c49c"/>
-
-    <!-- Santa hat -->
-
-    <path d="M122 42 Q121 18 144 19
-             Q160 20 158 40 Q146 31 122 42Z"
-          fill="#c93645"/>
-
-    <path d="M121 39 Q140 32 158 39"
-          fill="none"
-          stroke="#fff4e8"
-          stroke-width="7"
-          stroke-linecap="round"/>
-
-    <circle cx="145" cy="17" r="5" fill="#fff4e8"/>
-
-    <!-- Beard -->
-
-    <path d="M127 49 Q139 61 153 49
-             Q153 72 138 72 Q123 67 127 49Z"
-          fill="#fff4e8"/>
-
-    <!-- Eyes -->
-
-    <circle cx="133" cy="43" r="2" fill="#49352f"/>
-    <circle cx="146" cy="43" r="2" fill="#49352f"/>
-
-    <!-- Smile -->
-
-    <path d="M136 50 Q141 54 146 50"
-          fill="none"
-          stroke="#9b5145"
-          stroke-width="2"
-          stroke-linecap="round"/>
-
-    <!-- Waving arm + hand grouped together -->
-
-    <g class="santa-wave">
-
-      <path d="M119 62 Q101 51 101 35"
-            fill="none"
-            stroke="#c93645"
-            stroke-width="11"
-            stroke-linecap="round"/>
-
-      <path d="M101 38 Q92 25 99 15"
-            fill="none"
-            stroke="#f1c49c"
-            stroke-width="10"
-            stroke-linecap="round"/>
-
-      <path d="M93 18 Q100 10 107 16"
-            fill="none"
-            stroke="#fff4e8"
-            stroke-width="8"
-            stroke-linecap="round"/>
-
-    </g>
-
-    <!-- Christmas gift sack -->
-
-    <path d="M162 65 Q178 55 190 68
-             L184 91 Q166 95 157 82Z"
-          fill="#28745c"
-          stroke="#d6b36d"
-          stroke-width="2"/>
-
-    <path d="M164 66 Q174 73 187 67"
-          fill="none"
-          stroke="#d6b36d"
-          stroke-width="3"/>
-
-    <!-- Magical sparkles -->
-
-    <g fill="#f6d995">
-
-      <path d="M211 35 l4 10 10 4 -10 4
-               -4 10 -4 -10 -10 -4 10 -4Z"/>
-
-      <path d="M242 82 l3 7 7 3 -7 3
-               -3 7 -3 -7 -7 -3 7 -3Z"
-            opacity=".8"/>
-
-    </g>
-
+<!-- Soft snowy hills silhouette -->
+<div class="hills" aria-hidden="true">
+  <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+    <path d="M0,75 Q360,15 720,70 T1440,55 L1440,130 L0,130 Z" fill="rgba(216, 232, 248, 0.07)"/>
+    <path d="M0,95 Q420,45 880,95 T1440,80 L1440,130 L0,130 Z" fill="rgba(235, 245, 255, 0.11)"/>
   </svg>
-
 </div>
 
+<!-- =====================================
+     DETAILED SANTA CLAUS & FLYING SLEIGH
+     ===================================== -->
+<div class="santa-flight" aria-hidden="true">
+  <svg viewBox="0 0 500 175">
+    <defs>
+      <linearGradient id="sleighRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e03a4b"/>
+        <stop offset="55%" stop-color="#b22232"/>
+        <stop offset="100%" stop-color="#6e111d"/>
+      </linearGradient>
+
+      <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0c2"/>
+        <stop offset="50%" stop-color="#f6d995"/>
+        <stop offset="100%" stop-color="#c49a45"/>
+      </linearGradient>
+
+      <linearGradient id="reindeerFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b97a50"/>
+        <stop offset="100%" stop-color="#76472a"/>
+      </linearGradient>
+
+      <linearGradient id="sackGreen" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2e8568"/>
+        <stop offset="100%" stop-color="#174d3b"/>
+      </linearGradient>
+
+      <radialGradient id="rudolphGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff4d4d" stop-opacity="1"/>
+        <stop offset="45%" stop-color="#ff2a2a" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#ff2a2a" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#f6d995" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#f6d995" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Magic stardust trail behind sleigh -->
+    <g fill="#f6d995">
+      <path class="magic-sparkle" d="M175 135 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z"/>
+      <path class="magic-sparkle" d="M135 122 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z"/>
+      <path class="magic-sparkle" d="M95 140 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5Z"/>
+      <path class="magic-sparkle" d="M55 126 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/>
+      <circle cx="155" cy="118" r="2" opacity="0.8"/>
+      <circle cx="118" cy="136" r="1.8" opacity="0.7"/>
+      <circle cx="80" cy="120" r="2.2" opacity="0.6"/>
+      <circle cx="40" cy="135" r="1.5" opacity="0.5"/>
+    </g>
+
+    <!-- Golden Reins connecting sleigh to reindeer -->
+    <path d="M292 98 Q340 112 385 95" fill="none" stroke="url(#goldTrim)" stroke-width="1.8" opacity="0.85"/>
+    <path d="M292 98 Q375 118 432 94" fill="none" stroke="url(#goldTrim)" stroke-width="1.8" opacity="0.85"/>
+
+    <!-- TWO GALLOPING REINDEER (FACING RIGHT) -->
+    <g class="reindeer-group">
+
+      <!-- Back Reindeer -->
+      <g transform="translate(-38, -7) scale(0.95)" opacity="0.88">
+        <path d="M405 112 L392 132 L384 134" fill="none" stroke="#693e24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M438 110 L452 126 L460 123" fill="none" stroke="#693e24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M400 105 Q418 98 438 103 L448 83 Q452 75 462 79 Q467 84 458 90 L444 112 Q420 118 400 110 Z" fill="#8f5836"/>
+        <path d="M400 104 L392 98 L398 109 Z" fill="#e8d5c0"/>
+        <path d="M451 77 Q448 60 440 52 M446 66 L436 63 M449 61 L455 53" fill="none" stroke="#d5a878" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="456" cy="82" r="1.8" fill="#1a110b"/>
+        <circle cx="464" cy="83" r="2.5" fill="#4a2b18"/>
+      </g>
+
+      <!-- Lead Reindeer (Rudolph) -->
+      <g>
+        <path d="M402 114 L386 135 L377 137" fill="none" stroke="#76472a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M408 116 L396 138 L388 141" fill="none" stroke="#8f5836" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M438 112 L455 129 L464 125" fill="none" stroke="#76472a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M443 109 L462 121 L470 116" fill="none" stroke="#9e623d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <path d="M398 106 Q420 99 440 104 L450 82 Q454 73 466 78 Q472 84 461 91 L445 114 Q420 120 398 111 Z"
+              fill="url(#reindeerFur)" stroke="#5e361e" stroke-width="1.5"/>
+
+        <path d="M443 93 Q450 102 444 111 Q439 104 443 93 Z" fill="#f3e2ce"/>
+        <path d="M398 105 L389 98 L396 111 Z" fill="#f3e2ce"/>
+
+        <path d="M441 91 L452 96" stroke="#c92a3a" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="452" cy="98" r="3.2" fill="url(#goldTrim)"/>
+
+        <path d="M453 76 Q449 56 439 47
+                 M448 64 L437 60
+                 M451 57 L458 48
+                 M456 76 Q460 58 469 50
+                 M461 63 L471 61"
+              fill="none" stroke="#e2b887" stroke-width="2.8" stroke-linecap="round"/>
+
+        <ellipse cx="449" cy="79" rx="4.5" ry="2.5" transform="rotate(-25 449 79)" fill="#8f5836"/>
+
+        <circle cx="458" cy="81" r="2" fill="#1a110b"/>
+        <circle cx="458.6" cy="80.4" r="0.7" fill="#fff"/>
+
+        <circle class="rudolph-nose" cx="468" cy="82" r="11" fill="url(#rudolphGlow)"/>
+        <circle cx="468" cy="82" r="3.8" fill="#ff3b3b"/>
+        <circle cx="467" cy="81" r="1.2" fill="#ffc2c2"/>
+      </g>
+    </g>
+
+    <!-- GIFT SACK & PRESENTS IN BACK OF SLEIGH -->
+    <g>
+      <rect x="206" y="64" width="22" height="22" rx="3" transform="rotate(-12 217 75)" fill="#2b7a5e" stroke="#f6d995" stroke-width="1.5"/>
+      <line x1="217" y1="64" x2="217" y2="86" transform="rotate(-12 217 75)" stroke="#f6d995" stroke-width="3"/>
+
+      <rect x="225" y="59" width="20" height="24" rx="3" transform="rotate(8 235 71)" fill="#d44453" stroke="#fff0c2" stroke-width="1.5"/>
+      <line x1="235" y1="59" x2="235" y2="83" transform="rotate(8 235 71)" stroke="#fff0c2" stroke-width="3"/>
+
+      <path d="M196 98 Q192 72 214 68 Q236 66 244 86 L240 108 L202 108 Z"
+            fill="url(#sackGreen)" stroke="#10382b" stroke-width="1.5"/>
+      <path d="M207 69 Q216 74 225 68" fill="none" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- SANTA CLAUS (FACING RIGHT) -->
+    <g>
+      <path d="M244 105 Q242 74 268 70 Q292 70 296 96 L292 112 L246 112 Z"
+            fill="url(#sleighRed)" stroke="#7a1622" stroke-width="1.5"/>
+
+      <path d="M276 72 L276 108" stroke="#fff8ee" stroke-width="6" stroke-linecap="round"/>
+
+      <path d="M245 96 Q270 101 295 95" fill="none" stroke="#1e1b18" stroke-width="6.5"/>
+      <rect x="271" y="91" width="11" height="10" rx="2" fill="none" stroke="url(#goldTrim)" stroke-width="2.5"/>
+
+      <circle cx="272" cy="54" r="16" fill="#f5c69e"/>
+      <circle cx="277" cy="57" r="3.5" fill="#e8827c" opacity="0.55"/>
+
+      <path d="M276 48 Q280 46 283 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="280" cy="52" r="2" fill="#2b1d16"/>
+      <circle cx="287" cy="55" r="3.2" fill="#e5987e"/>
+
+      <path d="M258 55 Q257 78 274 82 Q291 80 288 60 Q280 64 270 60 Z"
+            fill="#fff9f0" stroke="#e6dccf" stroke-width="1"/>
+      <path d="M273 59 Q282 56 291 61 Q283 65 274 62 Z" fill="#ffffff"/>
+
+      <path d="M256 47 Q258 24 278 26 Q288 28 286 44 Q271 39 256 47 Z"
+            fill="url(#sleighRed)"/>
+      <path d="M262 30 Q244 28 240 42 Q250 43 259 38 Z" fill="#b22232"/>
+      <circle cx="239" cy="43" r="5" fill="#fff9f0"/>
+      <path d="M255 46 Q271 39 287 45" fill="none" stroke="#fff9f0" stroke-width="7.5" stroke-linecap="round"/>
+
+      <!-- Waving Arm (animated) -->
+      <g class="santa-wave">
+        <path d="M275 82 Q295 72 298 54" fill="none" stroke="#c92a3a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M291 56 L305 56" fill="none" stroke="#fff9f0" stroke-width="7.5" stroke-linecap="round"/>
+        <circle cx="298" cy="46" r="6.5" fill="#c92a3a"/>
+        <circle cx="292" cy="48" r="3.2" fill="#c92a3a"/>
+      </g>
+    </g>
+
+    <!-- ORNATE SLEIGH BODY & GOLDEN RUNNERS -->
+    <g>
+      <path d="M188 94
+               Q182 76 198 76
+               Q208 76 210 92
+               L268 95
+               Q288 95 304 82
+               Q314 75 318 84
+               L308 116
+               Q255 126 196 116 Z"
+            fill="url(#sleighRed)" stroke="url(#goldTrim)" stroke-width="2.5"/>
+
+      <path d="M204 105 Q252 114 302 103" fill="none" stroke="url(#goldTrim)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M225 101 Q235 95 245 102 T265 102 T285 99" fill="none" stroke="url(#goldTrim)" stroke-width="1.5" opacity="0.85"/>
+
+      <circle cx="316" cy="86" r="14" fill="url(#lanternGlow)"/>
+      <rect x="313" y="82" width="6" height="8" rx="1.5" fill="#fff6cf" stroke="#c49a45" stroke-width="1.2"/>
+
+      <line x1="215" y1="117" x2="210" y2="132" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="282" y1="118" x2="286" y2="131" stroke="url(#goldTrim)" stroke-width="3.5" stroke-linecap="round"/>
+
+      <path d="M180 126
+               Q186 135 205 134
+               L294 131
+               Q322 130 330 113
+               Q334 103 324 101
+               Q317 100 318 107"
+            fill="none" stroke="url(#goldTrim)" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
 
 <!-- =====================================
      MAIN CHRISTMAS PAGE
      ===================================== -->
-
 <main class="wrap">
 
-  <div class="eyebrow">
-    A little winter surprise
-  </div>
+  <div class="eyebrow">A little winter surprise</div>
 
   <h1>Merry Christmas.</h1>
 
@@ -743,42 +758,92 @@ footer {
     a little Christmas wish just for you.
   </p>
 
-  <!-- Christmas tree scene -->
-
+  <!-- Layered Christmas Tree -->
   <div class="scene" aria-hidden="true">
+    <svg class="tree-svg" viewBox="0 0 240 280">
+      <defs>
+        <linearGradient id="pineDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1e6b52"/>
+          <stop offset="100%" stop-color="#0b2f28"/>
+        </linearGradient>
+        <linearGradient id="pineMid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#278264"/>
+          <stop offset="100%" stop-color="#0f3d33"/>
+        </linearGradient>
+        <linearGradient id="pineLight" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#319977"/>
+          <stop offset="100%" stop-color="#144d40"/>
+        </linearGradient>
+        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff9db" stop-opacity="1"/>
+          <stop offset="45%" stop-color="#f6d995" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#f6d995" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-    <div class="moon"></div>
+      <!-- Snow mound base -->
+      <ellipse cx="120" cy="264" rx="78" ry="11" fill="rgba(225, 240, 255, 0.22)"/>
 
-    <div class="tree">
-      <i class="orb"></i>
-      <i class="orb"></i>
-      <i class="orb"></i>
-      <i class="orb"></i>
-      <i class="orb"></i>
-    </div>
+      <!-- Trunk -->
+      <rect x="105" y="232" width="30" height="32" rx="4" fill="#4a2e1d"/>
+      <rect x="120" y="232" width="15" height="32" rx="2" fill="#362013"/>
 
+      <!-- Tier 4 (Bottom) -->
+      <path d="M120 135 L205 236 Q120 248 35 236 Z" fill="url(#pineDark)"/>
+      <!-- Tier 3 -->
+      <path d="M120 98 L190 188 Q120 198 50 188 Z" fill="url(#pineMid)"/>
+      <!-- Tier 2 -->
+      <path d="M120 62 L172 140 Q120 148 68 140 Z" fill="url(#pineLight)"/>
+      <!-- Tier 1 (Top) -->
+      <path d="M120 30 L154 92 Q120 98 86 92 Z" fill="url(#pineLight)"/>
+
+      <!-- Golden Garland Ribbons -->
+      <path d="M92 84 Q122 96 149 82" fill="none" stroke="#f6d995" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/>
+      <path d="M74 130 Q122 146 167 128" fill="none" stroke="#f6d995" stroke-width="2.2" stroke-dasharray="3 3" opacity="0.85"/>
+      <path d="M56 178 Q122 198 184 176" fill="none" stroke="#f6d995" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
+      <path d="M42 224 Q122 246 198 222" fill="none" stroke="#f6d995" stroke-width="2.5" stroke-dasharray="4 3" opacity="0.85"/>
+
+      <!-- Ornaments / Baubles -->
+      <g>
+        <circle class="bauble" cx="106" cy="74" r="4.5" fill="#e04856"/>
+        <circle class="bauble" cx="136" cy="78" r="4" fill="#f6d995"/>
+
+        <circle class="bauble" cx="92" cy="118" r="5" fill="#f6d995"/>
+        <circle class="bauble" cx="122" cy="124" r="5.5" fill="#e04856"/>
+        <circle class="bauble" cx="148" cy="116" r="4.5" fill="#e8f1fa"/>
+
+        <circle class="bauble" cx="76" cy="166" r="5.5" fill="#e8f1fa"/>
+        <circle class="bauble" cx="108" cy="172" r="5" fill="#f6d995"/>
+        <circle class="bauble" cx="138" cy="168" r="5.5" fill="#e04856"/>
+        <circle class="bauble" cx="166" cy="164" r="5" fill="#f6d995"/>
+
+        <circle class="bauble" cx="62" cy="214" r="6" fill="#e04856"/>
+        <circle class="bauble" cx="96" cy="220" r="5.5" fill="#e8f1fa"/>
+        <circle class="bauble" cx="132" cy="218" r="6" fill="#f6d995"/>
+        <circle class="bauble" cx="168" cy="212" r="5.5" fill="#e04856"/>
+      </g>
+
+      <!-- Glowing Star Topper -->
+      <g class="star-top">
+        <circle cx="120" cy="24" r="22" fill="url(#starGlow)"/>
+        <path d="M120 8 L124.5 18.5 L136 19.5 L127 27 L129.8 38 L120 32 L110.2 38 L113 27 L104 19.5 L115.5 18.5 Z"
+              fill="#fff3c4" stroke="#f6d995" stroke-width="1"/>
+      </g>
+    </svg>
   </div>
 
   <!-- Christmas message -->
-
   <section class="message-card" aria-live="polite">
-
     <div class="message" id="message"></div>
-
   </section>
- 
-
 
   <!-- Interactive gift -->
-
   <button class="gift"
           id="gift"
           aria-label="Open your Christmas surprise"
           title="Open your surprise">
-
     <span class="gift-box"></span>
     <span class="gift-lid"></span>
-
   </button>
 
   <div class="gift-label" id="gift-label">
@@ -789,17 +854,13 @@ footer {
 
 </main>
 
-
 <!-- =====================================
      JAVASCRIPT
      ===================================== -->
-
 <script>
 (() => {
 
-  const STORAGE_KEY = "christmas_wishes_cache_v1";
-
-  // Fallback messages if the JSON archive is unavailable.
+  const STORAGE_KEY = "christmas_wishes_cache_v2";
 
   const fallbackMessages = [
     "May your Christmas be filled with love, laughter and beautiful memories.",
@@ -816,28 +877,15 @@ footer {
   const msg = document.getElementById("message");
   const toast = document.getElementById("toast");
 
-
-  // =====================================
-  // LOAD STATIC JSON ARCHIVE
-  // =====================================
-
   async function loadMessages() {
-
     try {
-
       const response = await fetch("./messages.json");
-
       if (!response.ok) {
         throw new Error("Unable to load message archive");
       }
 
       const data = await response.json();
-
-      // Accept either an array or { "messages": [...] }.
-
-      const archive = Array.isArray(data)
-        ? data
-        : data.messages;
+      const archive = Array.isArray(data) ? data : data.messages;
 
       if (!Array.isArray(archive) || archive.length === 0) {
         throw new Error("Invalid message archive");
@@ -851,136 +899,71 @@ footer {
         throw new Error("Empty message archive");
       }
 
-      // Save a local copy for future offline use.
-
       try {
-
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(messages)
-        );
-
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
       } catch (e) {
-
         console.warn("Local cache unavailable", e);
-
       }
 
       ready = true;
-
     } catch (error) {
-
       console.warn("Using local message cache:", error);
-
-      // Try the browser's previously saved archive.
-
       try {
-
         const cached = localStorage.getItem(STORAGE_KEY);
-
         if (cached) {
-
           const archive = JSON.parse(cached);
-
           if (Array.isArray(archive) && archive.length > 0) {
             messages = archive;
           }
-
         }
-
       } catch (e) {
-
         console.warn("Local cache could not be read", e);
-
       }
-
       ready = true;
-
     }
-
   }
-
-
-  // =====================================
-  // RANDOM MESSAGE SELECTION
-  // =====================================
 
   function randomIndex(previous) {
-
     if (messages.length < 2) return 0;
-
     let index;
-
     do {
-
       index = Math.floor(Math.random() * messages.length);
-
     } while (index === previous);
-
     return index;
-
   }
-
-
-  // =====================================
-  // MESSAGE TRANSITION
-  // =====================================
 
   function animateMessage(callback) {
-
     msg.classList.add("fade");
-
     setTimeout(() => {
-
       callback();
       msg.classList.remove("fade");
-
     }, 300);
-
   }
-
 
   function showMessage(index) {
-
     lastMessage = index;
-
     animateMessage(() => {
-
       msg.textContent = messages[index];
-
     });
-
   }
 
-
-  // =====================================
-  // CHRISTMAS GIFT
-  // =====================================
-
   function openGift() {
-
     if (!ready) {
       toast.textContent = "Please wait a moment while the wishes load...";
       return;
     }
 
     const index = randomIndex(lastMessage);
-
     showMessage(index);
 
-    // Reveal the wish card and the action buttons.
-
     document.body.classList.add("wish-revealed");
-
-    // Update the instruction below the gift.
-
     document.getElementById("gift-label").textContent =
       "Click again for another Christmas wish ✨";
 
     document.getElementById("gift").animate(
       [
         { transform: "scale(1)" },
-        { transform: "scale(1.2) rotate(-8deg)" },
+        { transform: "scale(1.18) rotate(-7deg)" },
         { transform: "scale(1)" }
       ],
       {
@@ -988,40 +971,21 @@ footer {
         easing: "ease-out"
       }
     );
-
   }
 
+  document.getElementById("gift").addEventListener("click", openGift);
 
   // =====================================
-  // EVENT LISTENERS
+  // DEPTH-LAYERED SNOWFALL
   // =====================================
-
-  document
-    .getElementById("gift")
-    .addEventListener("click", openGift);
-
-
-
-
-
-  // =====================================
-  // ANIMATED SNOWFALL
-  // =====================================
-
   const canvas = document.getElementById("snow");
   const ctx = canvas.getContext("2d");
 
   let width, height, flakes = [];
-  let animationId;
-
-  const reducedMotion =
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize() {
-
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
     width = canvas.width = innerWidth * ratio;
     height = canvas.height = innerHeight * ratio;
 
@@ -1029,67 +993,52 @@ footer {
     canvas.style.height = innerHeight + "px";
 
     flakes = Array.from(
-      {
-        length: Math.min(110, Math.floor(innerWidth / 8))
-      },
-      () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: (1 + Math.random() * 2) * ratio,
-        v: (.35 + Math.random() * .8) * ratio,
-        d: (Math.random() - .5) * .35 * ratio
-      })
+      { length: Math.min(130, Math.floor(innerWidth / 7)) },
+      () => {
+        const depth = 0.4 + Math.random() * 0.8;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: (1.1 + depth * 2.1) * ratio,
+          v: (0.3 + depth * 0.85) * ratio,
+          d: (Math.random() - 0.5) * 0.4 * ratio,
+          a: 0.35 + depth * 0.45,
+          wobble: Math.random() * Math.PI * 2
+        };
+      }
     );
-
   }
 
-
   function snow() {
-
     ctx.clearRect(0, 0, width, height);
 
     for (const f of flakes) {
-
+      f.wobble += 0.015;
       ctx.beginPath();
-
-      ctx.fillStyle = "rgba(255,250,235,.72)";
-
+      ctx.fillStyle = `rgba(255, 250, 240, ${f.a})`;
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-
       ctx.fill();
 
       f.y += f.v;
-      f.x += f.d;
+      f.x += f.d + Math.sin(f.wobble) * 0.3;
 
-      if (f.y > height + 5) {
-
-        f.y = -5;
+      if (f.y > height + 6) {
+        f.y = -6;
         f.x = Math.random() * width;
-
       }
-
       if (f.x < 0) f.x = width;
       if (f.x > width) f.x = 0;
-
     }
 
-    animationId = requestAnimationFrame(snow);
-
+    requestAnimationFrame(snow);
   }
 
-
   window.addEventListener("resize", resize);
-
   resize();
 
   if (!reducedMotion) {
     snow();
   }
-
-
-  // =====================================
-  // START APPLICATION
-  // =====================================
 
   loadMessages();
 
